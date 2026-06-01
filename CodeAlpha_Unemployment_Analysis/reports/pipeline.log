@@ -1,0 +1,38 @@
+2026-06-01 23:23:08,229 - train - INFO - --- Starting Unemployment Analysis Training Pipeline ---
+2026-06-01 23:23:08,237 - data_preprocessing - INFO - Loading and cleaning raw unemployment datasets.
+2026-06-01 23:23:08,253 - data_preprocessing - INFO - File 1 cleaned. Shape: (740, 7)
+2026-06-01 23:23:08,267 - data_preprocessing - INFO - File 2 cleaned. Shape: (267, 9)
+2026-06-01 23:23:08,267 - data_preprocessing - INFO - Enriching primary dataset with coordinates and zone mappings.
+2026-06-01 23:23:08,287 - data_preprocessing - INFO - Dataset enriched. Shape: (740, 10)
+2026-06-01 23:23:08,287 - feature_engineering - INFO - Applying feature engineering to unemployment dataset.
+2026-06-01 23:23:08,297 - feature_engineering - INFO - Added temporal features (Year, Month, Quarter) and Is_Covid flag.
+2026-06-01 23:23:08,309 - train - INFO - Saved cleaned and enriched dataset to dataset\Unemployment_Cleaned_Enriched.csv
+2026-06-01 23:23:08,309 - data_preprocessing - INFO - Splitting data and applying preprocessing transforms (One-Hot encoding & scaling).
+2026-06-01 23:23:08,328 - train - INFO - Starting regressor tuning via GridSearchCV (5-Fold CV)...
+2026-06-01 23:23:08,328 - train - INFO - Tuning Linear_Regression...
+2026-06-01 23:23:12,185 - train - INFO - Finished Linear_Regression. Best CV MAE: 5.0894 with params: {'alpha': 1.0}
+2026-06-01 23:23:12,185 - train - INFO - Tuning Decision_Tree_Regressor...
+2026-06-01 23:23:12,527 - train - INFO - Finished Decision_Tree_Regressor. Best CV MAE: 4.0737 with params: {'max_depth': 10, 'min_samples_leaf': 1, 'min_samples_split': 2}
+2026-06-01 23:23:12,527 - train - INFO - Tuning Random_Forest_Regressor...
+2026-06-01 23:23:19,351 - train - INFO - Finished Random_Forest_Regressor. Best CV MAE: 3.6498 with params: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+2026-06-01 23:23:19,351 - train - INFO - Best Regressor Selected: Random_Forest_Regressor with CV MAE of 3.6498
+2026-06-01 23:23:19,388 - train - INFO - Saved best model, ColumnTransformer, and FeatureEngineer to models directory.
+2026-06-01 23:23:19,392 - train - INFO - Hyperparameter tuning results saved to reports\hyperparameter_tuning_results.json
+2026-06-01 23:23:37,408 - evaluate - INFO - --- Starting Unemployment Analysis Evaluation Pipeline ---
+2026-06-01 23:23:37,449 - data_preprocessing - INFO - Loading and cleaning raw unemployment datasets.
+2026-06-01 23:23:37,470 - data_preprocessing - INFO - File 1 cleaned. Shape: (740, 7)
+2026-06-01 23:23:37,485 - data_preprocessing - INFO - File 2 cleaned. Shape: (267, 9)
+2026-06-01 23:23:37,485 - data_preprocessing - INFO - Enriching primary dataset with coordinates and zone mappings.
+2026-06-01 23:23:37,493 - data_preprocessing - INFO - Dataset enriched. Shape: (740, 10)
+2026-06-01 23:23:37,494 - feature_engineering - INFO - Applying feature engineering to unemployment dataset.
+2026-06-01 23:23:37,504 - feature_engineering - INFO - Added temporal features (Year, Month, Quarter) and Is_Covid flag.
+2026-06-01 23:23:37,504 - data_preprocessing - INFO - Splitting data and applying preprocessing transforms (One-Hot encoding & scaling).
+2026-06-01 23:23:37,551 - evaluate - INFO - Saved evaluation metrics to reports\evaluation_metrics.json
+2026-06-01 23:23:38,689 - evaluate - INFO - Saved feature importance plot to visuals\feature_importance.png
+2026-06-01 23:23:38,689 - evaluate - INFO - Generating SHAP summary plot for Regressor.
+2026-06-01 23:23:48,940 - evaluate - INFO - Saved SHAP summary to visuals\shap_summary.png
+2026-06-01 23:23:48,941 - evaluate - INFO - Generating COVID-19 impact and regional analytical plots.
+2026-06-01 23:23:49,324 - evaluate - INFO - Saved COVID impact boxplot to visuals\covid_impact_comparison.png
+2026-06-01 23:23:49,546 - evaluate - INFO - Saved area comparison barplot to visuals\rural_vs_urban_unemployment.png
+2026-06-01 23:23:49,888 - evaluate - INFO - Saved monthly trends lineplot to visuals\unemployment_monthly_trends.png
+2026-06-01 23:23:50,246 - evaluate - INFO - Saved top state barplot to visuals\top_covid_impacted_states.png

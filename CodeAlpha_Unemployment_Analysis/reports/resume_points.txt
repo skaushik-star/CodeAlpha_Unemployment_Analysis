@@ -1,0 +1,55 @@
+====================================================================
+ATS-FRIENDLY RESUME POINTS (DATA SCIENCE / QUANTITATIVE ANALYSIS)
+====================================================================
+- Integrated and enriched regional Indian labor datasets with spatial coordinate mapping and geographic zone groupings to analyze economic trends across 28 states.
+- Quantified the macroeconomic impact of COVID-19 lockdowns, revealing a 138% average increase in unemployment rates (from 9.47% to 22.58%) and identifying Puducherry as the most severely affected region (peaking at 76.74%).
+- Engineered temporal features and trained a Random Forest Regressor to predict regional unemployment rates, achieving a Mean Absolute Error (MAE) of 3.71% and explaining 69.41% of variance.
+- Developed an interactive economic dashboard in Flask using Chart.js/Plotly.js to display demographic splits (Rural/Urban), monthly progressions, and model diagnostics.
+
+====================================================================
+LINKEDIN PROJECT POST
+====================================================================
+📊 Economic Research & ML: Unemployment Analysis in India!
+
+I have completed the second task for my CodeAlpha Data Science Internship: a comprehensive data analysis and machine learning pipeline to investigate unemployment rate trends in India.
+
+Highlights of the analysis:
+1. 🦠 COVID-19 Lockdown Shock: Quantified the labor market shock, showing a rise in average unemployment from 9.47% (pre-COVID) to 22.58% (during lockdown) – an increase of over 138%. Puducherry reached a peak of 76.74%.
+2. 🏙️ Rural vs. Urban Dynamics: Urban regions registered a higher average rate (13.06%) than rural areas (10.32%), highlighting how agricultural structures absorb labor shocks during disruptions.
+3. 🤖 Regression Modeling: Tuned a Random Forest Regressor using GridSearchCV to predict regional unemployment rates with a Mean Absolute Error (MAE) of 3.71% and R² score of 69.41%.
+4. 💻 interactive Portal: Built a glassmorphic Flask web app with interactive tabs for trend analysis, COVID impact boxplots, policy suggestions, and an inference sandbox.
+
+Check out the full repository and let me know your thoughts!
+
+#DataScience #QuantitativeAnalysis #Python #DataViz #Macroeconomics #MachineLearning #CodeAlpha
+
+====================================================================
+GITHUB SHORT DESCRIPTION
+====================================================================
+An economic research and predictive analysis application investigating India's unemployment trends and COVID-19 lockdown impact. Features data enrichment, Random Forest regression (MAE: 3.71%), and an interactive Flask dashboard.
+
+====================================================================
+5-MINUTE VIDEO EXPLANATION SCRIPT
+====================================================================
+[Introduction - 0:00 - 0:45]
+"Hello everyone! In this video, I will walk you through my second project for the CodeAlpha Data Science Internship: an Economic Analysis and Prediction Dashboard of India's Unemployment Rate. This project combines geographic, temporal, and demographic data from May 2019 to October 2020. I will show you the analytical insights, the predictive machine learning model, and the live Flask web application."
+
+[Technical Walkthrough - 0:45 - 2:30]
+"In our project structure, under the 'src/' folder, we have 'data_preprocessing.py'. Here, I stripped whitespaces, handled empty rows, parsed dates, and merged spatial coordinates and geographic zone groupings from the second dataset onto our primary dataset. 
+
+Next, in 'feature_engineering.py', I extracted temporal fields like Year, Month, and Quarter, and added a boolean 'Is_Covid' flag to separate pre-lockdown data from the lockdown period starting April 2020.
+
+For modeling, in 'train.py', I set up a grid search over three regressors: Ridge Regression, Decision Trees, and Random Forests. The Random Forest Regressor was selected as our best performer, explaining 69.41% of variance on test data with a Mean Absolute Error of 3.71%. The best model and scaler were serialized to the 'models/' folder."
+
+[Analytical Visualizations & Results - 2:30 - 3:45]
+"Let's look at the results. During the pre-COVID period, the average unemployment rate was 9.47%. During the lockdown months of April to June 2020, this rate surged to 22.58% – an increase of over 138%. Our boxplot shows this massive rise in median rates. 
+
+Furthermore, our state-wise analysis shows that Puducherry, Jharkhand, and Bihar were the hardest hit, with Puducherry peaking at 76.74% unemployment. Demographically, urban areas had a higher average rate of 13.06% compared to 10.32% in rural areas, reflecting the resilience of agricultural sectors during lockdowns."
+
+[Web App Demonstration - 3:45 - 4:45]
+"Let's look at our live web application. The interface has a modern dark-themed glassmorphism design. On the left, we can predict the unemployment rate. By choosing a State, Area (Rural or Urban), Employed Count, and Labour Participation rate, and clicking 'Predict Rate', our backend maps the state to its geographic zone, preprocesses the numeric values, and runs inference. The predicted rate is displayed instantly using an AJAX post request.
+
+On the right, we have a tabbed analytics panel. We can click through the tabs to view the COVID-19 Impact charts, Rural vs Urban divisions, Monthly Time-Series Trends, Policy Recommendations (like credit lines for MSMEs and vocational reskilling), and Model Diagnostics showing our R² score, residuals plot, and SHAP feature importances."
+
+[Conclusion - 4:45 - 5:00]
+"This project is a complete portfolio asset that showcases clean coding, spatial dataset integration, rigorous economic analysis, and model explainability. Thank you to CodeAlpha for this task. You can find the GitHub code repository link below. Thank you!"

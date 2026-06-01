@@ -1,0 +1,24 @@
+{
+    "Linear_Regression": {
+        "best_cv_mae": 5.089444374279228,
+        "best_params": {
+            "alpha": 1.0
+        }
+    },
+    "Decision_Tree_Regressor": {
+        "best_cv_mae": 4.073663576191017,
+        "best_params": {
+            "max_depth": 10,
+            "min_samples_leaf": 1,
+            "min_samples_split": 2
+        }
+    },
+    "Random_Forest_Regressor": {
+        "best_cv_mae": 3.649772320894459,
+        "best_params": {
+            "max_depth": null,
+            "min_samples_split": 2,
+            "n_estimators": 200
+        }
+    }
+}

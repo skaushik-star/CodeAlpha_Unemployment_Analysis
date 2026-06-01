@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Unemployment Economic Analysis & Prediction | CodeAlpha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo-badge">CodeAlpha Portfolio Task 2</div>
+            <h1>India Unemployment Economic Analysis & Prediction</h1>
+            <p class="subtitle">Detailed analysis of regional and temporal trends, COVID-19 lockdown impact, and predictive modeling</p>
+        </header>
+
+        <main class="dashboard-layout">
+            <!-- Left Column: Predictive Form -->
+            <section class="card">
+                <h2 class="card-title">
+                    <i class="fa-solid fa-calculator" style="color: var(--accent-teal);"></i>
+                    Rate Predictor
+                </h2>
+                <form id="unemployment-form">
+                    <div class="form-group">
+                        <label for="region">Select State / Region</label>
+                        <select id="region" class="input-control">
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Puducherry">Puducherry</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="area">Select Area Type</label>
+                        <select id="area" class="input-control">
+                            <option value="Rural">Rural</option>
+                            <option value="Urban">Urban</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employed">Estimated Employed Count</label>
+                        <input type="number" id="employed" value="10000000" min="10000" max="100000000" step="10000" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="participation">Labour Participation Rate (%)</label>
+                        <input type="number" id="participation" value="42.5" min="10" max="80" step="0.1" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Select Year</label>
+                        <select id="year" class="input-control">
+                            <option value="2019">2019</option>
+                            <option value="2020" selected>2020</option>
+                            <option value="2021">2021</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="month">Select Month</label>
+                        <select id="month" class="input-control">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4" selected>April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-solid fa-chart-line"></i>
+                        Predict Rate
+                    </button>
+                </form>
+
+                <div id="prediction-result-box" class="prediction-box">
+                    <!-- Predicted rate goes here -->
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Dashboard & Ratios -->
+            <section class="card">
+                <nav class="tabs-header">
+                    <button class="tab-btn active" data-tab="covid-impact">COVID-19 Impact</button>
+                    <button class="tab-btn" data-tab="area-analysis">Demographic Splits</button>
+                    <button class="tab-btn" data-tab="temporal-trends">Time-Series Trends</button>
+                    <button class="tab-btn" data-tab="policy-recs">Policy Suggestions</button>
+                    <button class="tab-btn" data-tab="model-metrics">Model Diagnostics</button>
+                </nav>
+
+                <!-- TAB 1: COVID-19 IMPACT -->
+                <div id="covid-impact" class="tab-content active">
+                    <div class="viz-section">
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5;">
+                            The COVID-19 lockdown in India (initiated in late March 2020) resulted in a massive surge in unemployment across both rural and urban areas. The median unemployment rate rose from ~8% to over 20%, peaking at over 75% in smaller states like Puducherry.
+                        </p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="viz-card">
+                                <h3 class="viz-title">Pre-COVID vs. COVID Lockdowns</h3>
+                                <div class="viz-container">
+                                    <img src="{{ url_for('static_visuals', filename='covid_impact_comparison.png') }}" alt="COVID comparison">
+                                </div>
+                            </div>
+                            <div class="viz-card">
+                                <h3 class="viz-title">Top 10 Impacted States</h3>
+                                <div class="viz-container">
+                                    <img src="{{ url_for('static_visuals', filename='top_covid_impacted_states.png') }}" alt="Top states">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: DEMOGRAPHIC SPLITS -->
+                <div id="area-analysis" class="tab-content">
+                    <div class="viz-section">
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5;">
+                            Urban centers historically display a higher average unemployment rate compared to rural regions. This is primarily due to the predominance of informal, agricultural employment in rural areas which absorbs surplus labor, contrasted with structured, service-heavy urban structures.
+                        </p>
+                        <div class="viz-card" style="max-width: 600px; margin: 0 auto;">
+                            <h3 class="viz-title">Rural vs. Urban Comparison</h3>
+                            <div class="viz-container">
+                                        <img src="{{ url_for('static_visuals', filename='rural_vs_urban_unemployment.png') }}" alt="Rural vs Urban">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: TIME-SERIES TRENDS -->
+                <div id="temporal-trends" class="tab-content">
+                    <div class="viz-section">
+                        <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.5;">
+                            Tracking unemployment rate monthly from mid-2019 to mid-2020. The plot highlights a sharp, unprecedented spike in April 2020, coinciding with national lockdowns, followed by a gradual economic recovery phase.
+                        </p>
+                        <div class="viz-card">
+                            <h3 class="viz-title">Monthly Average Trends (2019 - 2020)</h3>
+                            <div class="viz-container">
+                                <img src="{{ url_for('static_visuals', filename='unemployment_monthly_trends.png') }}" alt="Monthly trends">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: POLICY RECOMMENDATIONS -->
+                <div id="policy-recs" class="tab-content">
+                    <div class="rec-list">
+                        <div class="rec-item">
+                            <h4>1. Targeted Rural Stimulus Programs</h4>
+                            <p>Strengthen and expand public employment guarantee schemes (e.g. MGNREGA) to absorb the massive inflow of labor migrating back to rural regions from urban epicenters during economic disruptions.</p>
+                        </div>
+                        <div class="rec-item">
+                            <h4>2. MSME Credit Lines & Operating Support</h4>
+                            <p>Provide direct payroll tax relief, lower interest rates, and loan moratoria for small businesses (MSMEs) to prevent permanent closures and protect urban service and manufacturing employment.</p>
+                        </div>
+                        <div class="rec-item">
+                            <h4>3. Skills Resettlement Programs</h4>
+                            <p>Establish regional vocational training networks focused on digital literacy, localized gig employment, and modern tech skills to relocate displaced service employees to emerging sectors.</p>
+                        </div>
+                        <div class="rec-item">
+                            <h4>4. Regional Decentralized Trade Networks</h4>
+                            <p>Build resilient state-wise agricultural and trade corridors to insulate regional labor markets from central supply chain disruptions during pandemics or health lockdowns.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: MODEL METRICS -->
+                <div id="model-metrics" class="tab-content">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="viz-card" style="text-align: center;">
+                            <h4 style="font-size: 2.5rem; color: var(--accent-teal); font-weight: 700;">
+                                {{ "%.3f" | format(metrics.mean_absolute_error) }}%
+                            </h4>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase;">Mean Absolute Error (MAE)</span>
+                        </div>
+                        <div class="viz-card" style="text-align: center;">
+                            <h4 style="font-size: 2.5rem; color: var(--accent-cyan); font-weight: 700;">
+                                {{ "%.2f" | format(metrics.r2_score * 100) }}%
+                            </h4>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase;">Variance Explained (R² Score)</span>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 1.5rem;">
+                        <div class="viz-card">
+                            <h3 class="viz-title">SHAP Feature Importance</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Global feature impact. Labour Participation Rate and Employed counts are key drivers.</p>
+                            <div class="viz-container">
+                                <img src="{{ url_for('static_visuals', filename='shap_summary.png') }}" alt="SHAP Plot">
+                            </div>
+                        </div>
+                        <div class="viz-card">
+                            <h3 class="viz-title">Error Analysis: Actual vs Predicted</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.75rem;">Regression line indicating fit. The model handles regional variations with strong generalizability.</p>
+                            <div class="viz-container">
+                                <img src="{{ url_for('static_visuals', filename='predicted_vs_actual.png') }}" alt="Predicted vs Actual">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 CodeAlpha Data Science Internship | Economic Research & Tabular Predictor</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
